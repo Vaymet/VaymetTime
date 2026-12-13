@@ -17,6 +17,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Extract Android project
+        run: |
+          unzip -q VaymetTime_Android_Project.zip
+          echo "Project files:"
+          find . -name build.gradle -o -name build.gradle.kts
+          test -n "$(find . -path '*/app/build.gradle' -print -quit)"
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -28,7 +35,6 @@ jobs:
         with:
           accept-android-sdk-licenses: true
           log-accepted-android-sdk-licenses: false
-          packages: ''
 
       - name: Install Android SDK packages
         run: |
@@ -40,13 +46,17 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build VaymetTime APK
-        working-directory: VaymetTime
-        run: gradle assembleDebug
+        run: |
+          BUILD_FILE=$(find . -path '*/app/build.gradle' -print -quit)
+          PROJECT_DIR=$(dirname "$(dirname "$BUILD_FILE")")
+          echo "Building project in: $PROJECT_DIR"
+          cd "$PROJECT_DIR"
+          gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: VaymetTime-debug-apk
-          path: VaymetTime/app/build/outputs/apk/debug/app-debug.apk
+          path: '**/app/build/outputs/apk/debug/app-debug.apk'
           if-no-files-found: error
           retention-days: 7
