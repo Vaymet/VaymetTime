@@ -1,0 +1,22 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        // Alternate Maven Central endpoint as a fallback for CI environments.
+        maven { url 'https://repo1.maven.org/maven2' }
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        // Alternate Maven Central endpoint as a fallback for CI environments.
+        maven { url 'https://repo1.maven.org/maven2' }
+    }
+}
+
+rootProject.name = "VaymetTime"
+include(":app")

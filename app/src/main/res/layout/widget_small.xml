@@ -1,0 +1,11 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent">
+ <ImageView android:id="@+id/widget_background" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:visibility="gone"/>
+ <LinearLayout android:id="@+id/widget_surface" android:orientation="vertical" android:gravity="center_vertical"
+  android:padding="12dp" android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="match_parent">
+  <TextView android:text="СЛЕДУЮЩИЙ УРОК" android:textColor="#AFC1D8" android:textSize="10sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+  <TextView android:id="@+id/w_subject" android:text="Добавь расписание" android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="17sp" android:maxLines="1" android:ellipsize="end" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp"/>
+  <TextView android:id="@+id/w_time" android:text="—:—" android:textColor="#FFFFFF" android:textSize="24sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+  <TextView android:id="@+id/w_room" android:text="Открой приложение" android:textColor="#8DE0B0" android:textSize="11sp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+ </LinearLayout>
+</FrameLayout>
