@@ -30,7 +30,7 @@ public class WidgetUpdater {
   }
  }
  static Bitmap createBackground(Context c,int width,int height){
-  Bitmap out=Bitmap.createBitmap(width,height,Bitmap.Config.ARGB_8888);Canvas canvas=new Canvas(out);float radius=WidgetStyle.radius(c)*2f;
+  Bitmap out=Bitmap.createBitmap(width,height,Bitmap.Config.ARGB_8888);Canvas canvas=new Canvas(out);float radius=Math.max(0f,Math.min(WidgetStyle.radius(c)*2f,Math.min(width,height)/2f));
   Path clip=new Path();RectF bounds=new RectF(0,0,width,height);clip.addRoundRect(bounds,radius,radius,Path.Direction.CW);canvas.save();canvas.clipPath(clip);
   Bitmap photo=null;String uri=WidgetStyle.photo(c);
   if(uri!=null&&!uri.isEmpty())photo=loadPhoto(c,Uri.parse(uri));
@@ -43,7 +43,7 @@ public class WidgetUpdater {
   int alpha=WidgetStyle.opacity(c)*255/100;Paint tint=new Paint(Paint.ANTI_ALIAS_FLAG);int color=WidgetStyle.color(c);
   if(WidgetStyle.GLASS_FROSTED.equals(WidgetStyle.glass(c))){tint.setColor(Color.argb(photo==null?0:Math.min(235,Math.max(105,alpha+65)),Color.red(color),Color.green(color),Color.blue(color)));canvas.drawRect(0,0,width,height,tint);Paint veil=new Paint(Paint.ANTI_ALIAS_FLAG);veil.setColor(Color.argb(28,255,255,255));canvas.drawRect(0,0,width,height,veil);}
   else {tint.setColor(Color.argb(photo==null?0:Math.min(220,alpha),Color.red(color),Color.green(color),Color.blue(color)));canvas.drawRect(0,0,width,height,tint);Paint shine=new Paint(Paint.ANTI_ALIAS_FLAG);shine.setShader(new LinearGradient(0,0,width,height, new int[]{0x55FFFFFF,0x08FFFFFF,0x00FFFFFF},null,Shader.TileMode.CLAMP));canvas.drawRect(0,0,width,height,shine);}
-  Paint edge=new Paint(Paint.ANTI_ALIAS_FLAG);edge.setStyle(Paint.Style.STROKE);edge.setStrokeWidth(3);edge.setColor(WidgetStyle.GLASS_FROSTED.equals(WidgetStyle.glass(c))?0x66FFFFFF:0x88FFFFFF);canvas.drawRoundRect(new RectF(2,2,width-2,height-2),radius,radius,edge);
+  Paint edge=new Paint(Paint.ANTI_ALIAS_FLAG);edge.setStyle(Paint.Style.STROKE);edge.setStrokeWidth(2);edge.setColor(WidgetStyle.GLASS_FROSTED.equals(WidgetStyle.glass(c))?0x66FFFFFF:0x88FFFFFF);canvas.drawRoundRect(new RectF(2,2,width-2,height-2),radius,radius,edge);
   canvas.restore();if(photo!=null)photo.recycle();return out;
  }
  static void drawCrop(Canvas canvas,Bitmap bitmap,int width,int height){float scale=Math.max((float)width/bitmap.getWidth(),(float)height/bitmap.getHeight());float w=bitmap.getWidth()*scale,h=bitmap.getHeight()*scale;RectF dst=new RectF((width-w)/2,(height-h)/2,(width+w)/2,(height+h)/2);Paint p=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG);canvas.drawBitmap(bitmap,null,dst,p);}
