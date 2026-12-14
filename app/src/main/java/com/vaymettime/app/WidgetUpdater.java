@@ -21,7 +21,16 @@ public class WidgetUpdater {
    else{String[] a=n.split("\\|",-1);v.setTextViewText(R.id.w_subject,a[0]);v.setTextViewText(R.id.w_time,a[1]);v.setTextViewText(R.id.w_room,(a[2].isEmpty()?"": "Кабинет "+a[2])+" · "+a[3]);}}
    else{if(n.isEmpty()){v.setTextViewText(R.id.l_next,"Сегодня занятий больше нет");v.setTextViewText(R.id.l_time,"");}
    else{String[] a=n.split("\\|",-1);v.setTextViewText(R.id.l_next,"Следующий урок: "+a[0]);v.setTextViewText(R.id.l_time,a[1]+" · "+(a[2].isEmpty()?"кабинет не указан":"каб. "+a[2]));}v.setTextViewText(R.id.l_list,ScheduleStore.allToday(c));}
-   Bitmap background=createBackground(c,600,600);
+   int widthDp=180, heightDp=180;
+   try {
+    android.os.Bundle options=m.getAppWidgetOptions(id);
+    widthDp=options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH,180);
+    heightDp=options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT,180);
+   } catch(Exception ignored) {}
+   float density=c.getResources().getDisplayMetrics().density;
+   int bitmapWidth=Math.max(1,(int)(widthDp*density));
+   int bitmapHeight=Math.max(1,(int)(heightDp*density));
+   Bitmap background=createBackground(c,bitmapWidth,bitmapHeight);
    v.setImageViewBitmap(R.id.widget_background,background);
    v.setViewVisibility(R.id.widget_background,android.view.View.VISIBLE);
    int p=(int)(WidgetStyle.padding(c)*c.getResources().getDisplayMetrics().density);
