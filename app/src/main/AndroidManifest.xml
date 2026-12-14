@@ -1,4 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
@@ -8,6 +9,8 @@
         android:allowBackup="true"
         android:label="VaymetTime"
         android:theme="@style/AppTheme">
+        <activity android:name=".SettingsActivity" android:exported="false"/>
+        <activity android:name=".BugReportActivity" android:exported="false"/>
         <activity android:name=".AppearanceActivity" android:exported="false"/>
         <activity android:name=".VaymetAIActivity" android:exported="false"/>
         <activity android:name=".MainActivity" android:exported="true">
