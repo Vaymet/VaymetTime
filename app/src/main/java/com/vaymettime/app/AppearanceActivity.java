@@ -60,7 +60,8 @@ public class AppearanceActivity extends Activity {
             "AMOLED",
             "Midnight",
             "Golden",
-            "Light"
+            "Light",
+            "Своя тема"
         };
 
         String[] keys = {
@@ -68,7 +69,8 @@ public class AppearanceActivity extends Activity {
             ThemeManager.AMOLED,
             ThemeManager.MIDNIGHT,
             ThemeManager.GOLDEN,
-            ThemeManager.LIGHT
+            ThemeManager.LIGHT,
+            ThemeManager.CUSTOM
         };
 
         String current = ThemeManager.preset(this);
@@ -191,11 +193,11 @@ public class AppearanceActivity extends Activity {
             preview.setPadding(0,dp(20),0,dp(20));
 
             box.addView(preview);
-            box.addView(text("Красный",12,Color.DKGRAY));
+            box.addView(text("Красный",12,ThemeManager.secondaryText(this)));
             box.addView(r);
-            box.addView(text("Зелёный",12,Color.DKGRAY));
+            box.addView(text("Зелёный",12,ThemeManager.secondaryText(this)));
             box.addView(g);
-            box.addView(text("Синий",12,Color.DKGRAY));
+            box.addView(text("Синий",12,ThemeManager.secondaryText(this)));
             box.addView(bl);
 
             Runnable update = () -> preview.setBackgroundColor(
