@@ -193,8 +193,16 @@ public class BugReportActivity extends Activity {
                         .setPositiveButton("Готово",(d,w)->finish())
                         .show();
                 } else {
-                    toast("Не удалось отправить отчёт. Проверь подключение к интернету и попробуй ещё раз.");
                     android.util.Log.e("VaymetTimeReport","Report failed: "+details);
+                    String diagnostic = details == null || details.trim().isEmpty()
+                        ? "Сервер не вернул подробностей. Проверь подключение и повтори попытку."
+                        : details;
+                    if (diagnostic.length() > 1800) diagnostic = diagnostic.substring(0, 1800);
+                    new AlertDialog.Builder(BugReportActivity.this)
+                        .setTitle("Не удалось отправить отчёт")
+                        .setMessage("Причина ошибки:\n\n" + diagnostic)
+                        .setPositiveButton("Понятно", null)
+                        .show();
                 }
             });
         });
