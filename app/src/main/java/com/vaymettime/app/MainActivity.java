@@ -25,6 +25,7 @@ public class MainActivity extends Activity {
         if(root!=null){
             root.setBackgroundColor(ThemeManager.background(this));
             if(appTitle!=null) appTitle.setTextColor(ThemeManager.text(this));
+            refreshThemeColors(root);
         }
     }
 
@@ -45,6 +46,8 @@ public class MainActivity extends Activity {
         t.setText(s);
         t.setTextSize(size);
         t.setTextColor(color);
+        if (color == ThemeManager.secondaryText(this)) t.setTag("theme_secondary");
+        else if (color == ThemeManager.text(this)) t.setTag("theme_primary");
         return t;
     }
 
@@ -103,6 +106,7 @@ public class MainActivity extends Activity {
         editor.setTextSize(14);
         editor.setTextColor(ThemeManager.inputText(this));
         editor.setHintTextColor(ThemeManager.inputHint(this));
+        editor.setTag("theme_input");
         editor.setHint("08:30 | 09:15 | Математика | 204");
         editor.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE);
         root.addView(editor);
@@ -171,6 +175,7 @@ public class MainActivity extends Activity {
 
         TextView preview=text("VaymetTime\nСледующий урок\n08:30 · Математика",16,Color.WHITE);
         preview.setGravity(Gravity.CENTER);
+        preview.setTag("theme_fixed");
         preview.setPadding(dp(20),dp(26),dp(20),dp(26));
 
         android.graphics.drawable.GradientDrawable previewBg=new android.graphics.drawable.GradientDrawable();
@@ -400,6 +405,7 @@ public class MainActivity extends Activity {
         e.setText(val);
         e.setTextColor(ThemeManager.inputText(this));
         e.setHintTextColor(ThemeManager.inputHint(this));
+        e.setTag("theme_input");
         e.setHint(hint);
         e.setInputType(android.text.InputType.TYPE_CLASS_DATETIME | android.text.InputType.TYPE_DATETIME_VARIATION_TIME);
         root.addView(e);
@@ -409,7 +415,29 @@ public class MainActivity extends Activity {
     Button button(String s){
         Button b=new Button(this);
         b.setText(s);
+        b.setTextColor(ThemeManager.text(this));
+        b.setTag("theme_primary");
         return b;
+    }
+
+    void refreshThemeColors(View view) {
+        if (view == null) return;
+        Object role = view.getTag();
+        if (view instanceof EditText && "theme_input".equals(role)) {
+            EditText input = (EditText) view;
+            input.setTextColor(ThemeManager.inputText(this));
+            input.setHintTextColor(ThemeManager.inputHint(this));
+        } else if (view instanceof TextView && "theme_primary".equals(role)) {
+            ((TextView) view).setTextColor(ThemeManager.text(this));
+        } else if (view instanceof TextView && "theme_secondary".equals(role)) {
+            ((TextView) view).setTextColor(ThemeManager.secondaryText(this));
+        }
+        if (view instanceof android.view.ViewGroup) {
+            android.view.ViewGroup group = (android.view.ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                refreshThemeColors(group.getChildAt(i));
+            }
+        }
     }
 
     String serialize(List<Lesson> ls){
