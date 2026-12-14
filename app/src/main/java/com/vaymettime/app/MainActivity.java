@@ -17,8 +17,15 @@ public class MainActivity extends Activity {
     EditText wake, getReady, leave;
     TextView dayTitle;
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        WidgetUpdater.update(this);
+    }
+
     @Override public void onCreate(Bundle b){
         super.onCreate(b);
+        WidgetUpdateScheduler.schedule(this);
         requestNotificationPermission();
         build();
     }
