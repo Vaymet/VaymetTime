@@ -16,8 +16,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class BugReportActivity extends Activity {
-    // Replace this placeholder with the Web App URL after deploying the Google Apps Script.
-    private static final String REPORT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxKZa4r9LLNGa4s7Ce9xEZkFZQ29l3_H2HH2CUWH_GEudP6p-GrrhQRXZX7roqEBi1h/exec";
+    // Public Web App endpoint; the recipient address remains in private Script Properties.
+    private static final String REPORT_ENDPOINT = "https://script.google.com/macros/s/AKfycbzWiu3XB0-wByWrtFW24ButWoOvceiHCI68ytnuhGQZ00dIWTaXq6IdFYzGeFXN6_ea/exec";
     private final ExecutorService executor=Executors.newSingleThreadExecutor();
     private EditText description;
     private Button send;
@@ -155,6 +155,7 @@ public class BugReportActivity extends Activity {
                 int status=connection.getResponseCode();
                 if(status==301||status==302||status==303||status==307||status==308) {
                     String location=connection.getHeaderField("Location");
+                    if(location==null||location.isEmpty()) throw new IOException("Redirect without Location header");
                     connection.disconnect();
                     connection=(HttpURLConnection)new URL(location).openConnection();
                     connection.setRequestMethod("GET");
