@@ -17,7 +17,7 @@ import java.util.concurrent.Executors;
 
 public class BugReportActivity extends Activity {
     // Replace this placeholder with the Web App URL after deploying the Google Apps Script.
-    private static final String REPORT_ENDPOINT = "PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+    private static final String REPORT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxKZa4r9LLNGa4s7Ce9xEZkFZQ29l3_H2HH2CUWH_GEudP6p-GrrhQRXZX7roqEBi1h/exec";
     private final ExecutorService executor=Executors.newSingleThreadExecutor();
     private EditText description;
     private Button send;
