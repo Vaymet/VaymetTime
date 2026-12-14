@@ -3,9 +3,12 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <application
+        android:icon="@mipmap/vaymettime_icon"
+        android:roundIcon="@mipmap/vaymettime_icon"
         android:allowBackup="true"
         android:label="VaymetTime"
         android:theme="@style/AppTheme">
+        <activity android:name=".AppearanceActivity" android:exported="false"/>
         <activity android:name=".VaymetAIActivity" android:exported="false"/>
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>

@@ -16,11 +16,16 @@ public class MainActivity extends Activity {
     LinearLayout root, lessonBox;
     EditText wake, getReady, leave;
     TextView dayTitle;
+    TextView appTitle;
 
     @Override
     protected void onResume() {
         super.onResume();
         WidgetUpdater.update(this);
+        if(root!=null){
+            root.setBackgroundColor(ThemeManager.background(this));
+            if(appTitle!=null) appTitle.setTextColor(ThemeManager.text(this));
+        }
     }
 
     @Override public void onCreate(Bundle b){
@@ -52,16 +57,23 @@ public class MainActivity extends Activity {
         root=new LinearLayout(this);
         root.setOrientation(1);
         root.setPadding(dp(18),dp(18),dp(18),dp(28));
-        root.setBackgroundColor(Color.rgb(243,246,250));
+        root.setBackgroundColor(ThemeManager.background(this));
         scroll.addView(root);
         setContentView(scroll);
 
-        TextView title=text("VaymetTime",30,Color.rgb(24,43,66));
+        appTitle=text("VaymetTime",30,ThemeManager.text(this));
+        TextView title=appTitle;
         title.setTypeface(null,1);
         root.addView(title);
 
         TextView sub=text("Твоё расписание. Твоё время.",14,Color.DKGRAY);
         root.addView(sub);
+
+        Button appearanceButton=button("⚙ Персонализация");
+        root.addView(appearanceButton);
+        appearanceButton.setOnClickListener(v ->
+            startActivity(new Intent(MainActivity.this,AppearanceActivity.class))
+        );
 
         // Кнопка запуска Vaymet AI
         Button aiButton=button("✦ Открыть Vaymet AI");
