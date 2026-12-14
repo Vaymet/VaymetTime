@@ -72,10 +72,10 @@ public class MainActivity extends Activity {
         TextView sub=text("Твоё расписание. Твоё время.",14,ThemeManager.secondaryText(this));
         root.addView(sub);
 
-        Button appearanceButton=button("⚙ Персонализация");
-        root.addView(appearanceButton);
-        appearanceButton.setOnClickListener(v ->
-            startActivity(new Intent(MainActivity.this,AppearanceActivity.class))
+        Button settingsButton=button("⚙ Настройки");
+        root.addView(settingsButton);
+        settingsButton.setOnClickListener(v ->
+            startActivity(new Intent(MainActivity.this,SettingsActivity.class))
         );
 
         // Кнопка запуска Vaymet AI
@@ -88,7 +88,29 @@ public class MainActivity extends Activity {
         section("РАСПИСАНИЕ НА НЕДЕЛЮ");
 
         Spinner days=new Spinner(this);
-        ArrayAdapter<String> ad=new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,ScheduleStore.DAYS);
+        ArrayAdapter<String> ad=new ArrayAdapter<String>(this,android.R.layout.simple_spinner_item,ScheduleStore.DAYS) {
+            private TextView makeDayView(String value) {
+                TextView item=new TextView(MainActivity.this);
+                item.setText(value);
+                item.setTextSize(16);
+                item.setTextColor(ThemeManager.text(MainActivity.this));
+                item.setTag("theme_primary");
+                item.setPadding(dp(12),dp(10),dp(12),dp(10));
+                return item;
+            }
+            @Override public View getView(int position,View convertView,android.view.ViewGroup parent) {
+                TextView item=makeDayView(getItem(position));
+                item.setTextColor(ThemeManager.text(MainActivity.this));
+                return item;
+            }
+            @Override public View getDropDownView(int position,View convertView,android.view.ViewGroup parent) {
+                TextView item=makeDayView(getItem(position));
+                item.setBackgroundColor(ThemeManager.surface(MainActivity.this));
+                item.setTextColor(ThemeManager.text(MainActivity.this));
+                return item;
+            }
+        };
+        ad.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         days.setAdapter(ad);
         days.setSelection(selected);
         root.addView(days);
