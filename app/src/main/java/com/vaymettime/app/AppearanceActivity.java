@@ -60,7 +60,8 @@ public class AppearanceActivity extends Activity {
             "AMOLED",
             "Midnight",
             "Golden",
-            "Light"
+            "Light",
+            "Своя тема"
         };
 
         String[] keys = {
@@ -68,7 +69,8 @@ public class AppearanceActivity extends Activity {
             ThemeManager.AMOLED,
             ThemeManager.MIDNIGHT,
             ThemeManager.GOLDEN,
-            ThemeManager.LIGHT
+            ThemeManager.LIGHT,
+            ThemeManager.CUSTOM
         };
 
         String current = ThemeManager.preset(this);
@@ -100,7 +102,11 @@ public class AppearanceActivity extends Activity {
 
         addColorControl("Фон приложения","background");
         addColorControl("Карточки","surface");
-        addColorControl("Основной текст","text");
+        addColorControl("Основной текст расписания и заголовков","text");
+        addColorControl("Вторичный текст и описания","secondary");
+        addColorControl("Цвет подсказок","hint");
+        addColorControl("Текст полей ввода","input_text");
+        addColorControl("Подсказки полей ввода","input_hint");
         addColorControl("Акцентный цвет","accent");
         addColorControl("Пузырьки сообщений","user_bubble");
         addColorControl("Фон ответов AI","ai_bubble");
@@ -151,6 +157,10 @@ public class AppearanceActivity extends Activity {
                 case "background": initial=ThemeManager.background(this); break;
                 case "surface": initial=ThemeManager.surface(this); break;
                 case "text": initial=ThemeManager.text(this); break;
+                case "secondary": initial=ThemeManager.secondaryText(this); break;
+                case "hint": initial=ThemeManager.hintText(this); break;
+                case "input_text": initial=ThemeManager.inputText(this); break;
+                case "input_hint": initial=ThemeManager.inputHint(this); break;
                 case "accent": initial=ThemeManager.accent(this); break;
                 case "user_bubble": initial=ThemeManager.userBubble(this); break;
                 default: initial=ThemeManager.aiBubble(this);
@@ -183,11 +193,11 @@ public class AppearanceActivity extends Activity {
             preview.setPadding(0,dp(20),0,dp(20));
 
             box.addView(preview);
-            box.addView(text("Красный",12,Color.DKGRAY));
+            box.addView(text("Красный",12,ThemeManager.secondaryText(this)));
             box.addView(r);
-            box.addView(text("Зелёный",12,Color.DKGRAY));
+            box.addView(text("Зелёный",12,ThemeManager.secondaryText(this)));
             box.addView(g);
-            box.addView(text("Синий",12,Color.DKGRAY));
+            box.addView(text("Синий",12,ThemeManager.secondaryText(this)));
             box.addView(bl);
 
             Runnable update = () -> preview.setBackgroundColor(
