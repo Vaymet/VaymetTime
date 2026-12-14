@@ -66,7 +66,7 @@ public class MainActivity extends Activity {
         title.setTypeface(null,1);
         root.addView(title);
 
-        TextView sub=text("Твоё расписание. Твоё время.",14,Color.DKGRAY);
+        TextView sub=text("Твоё расписание. Твоё время.",14,ThemeManager.secondaryText(this));
         root.addView(sub);
 
         Button appearanceButton=button("⚙ Персонализация");
@@ -90,17 +90,19 @@ public class MainActivity extends Activity {
         days.setSelection(selected);
         root.addView(days);
 
-        dayTitle=text("Уроки · "+ScheduleStore.DAYS[selected],18,Color.BLACK);
+        dayTitle=text("Уроки · "+ScheduleStore.DAYS[selected],18,ThemeManager.text(this));
         dayTitle.setPadding(0,dp(12),0,dp(6));
         root.addView(dayTitle);
 
-        TextView hint=text("Один урок на строку: начало | конец | предмет | кабинет\nНапример: 08:30 | 09:15 | Математика | 204\nМожно оставить кабинет пустым.",13,Color.DKGRAY);
+        TextView hint=text("Один урок на строку: начало | конец | предмет | кабинет\nНапример: 08:30 | 09:15 | Математика | 204\nМожно оставить кабинет пустым.",13,ThemeManager.secondaryText(this));
         root.addView(hint);
 
         EditText editor=new EditText(this);
         editor.setMinLines(7);
         editor.setGravity(Gravity.TOP);
         editor.setTextSize(14);
+        editor.setTextColor(ThemeManager.inputText(this));
+        editor.setHintTextColor(ThemeManager.inputHint(this));
         editor.setHint("08:30 | 09:15 | Математика | 204");
         editor.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE);
         root.addView(editor);
@@ -134,7 +136,7 @@ public class MainActivity extends Activity {
 
         section("УТРЕННИЕ НАПОМИНАНИЯ");
 
-        TextView rh=text("Укажи точное время каждого напоминания. Оставь поле пустым, если оно не нужно.",13,Color.DKGRAY);
+        TextView rh=text("Укажи точное время каждого напоминания. Оставь поле пустым, если оно не нужно.",13,ThemeManager.secondaryText(this));
         root.addView(rh);
 
         wake=field("Пробуждение, например 06:45",ScheduleStore.reminder(this,"wake",""));
@@ -164,7 +166,7 @@ public class MainActivity extends Activity {
 
         section("ВНЕШНИЙ ВИД ВИДЖЕТА");
 
-        TextView styleHint=text("Квадратный виджет с гибкой формой, стеклянными эффектами и собственным фоном.",13,Color.DKGRAY);
+        TextView styleHint=text("Квадратный виджет с гибкой формой, стеклянными эффектами и собственным фоном.",13,ThemeManager.secondaryText(this));
         root.addView(styleHint);
 
         TextView preview=text("VaymetTime\nСледующий урок\n08:30 · Математика",16,Color.WHITE);
@@ -182,7 +184,7 @@ public class MainActivity extends Activity {
         previewWrap.addView(preview,new LinearLayout.LayoutParams(dp(190),dp(190)));
         root.addView(previewWrap);
 
-        TextView glassLabel=text("Эффект стекла",13,Color.DKGRAY);
+        TextView glassLabel=text("Эффект стекла",13,ThemeManager.secondaryText(this));
         root.addView(glassLabel);
 
         Spinner glass=new Spinner(this);
@@ -199,7 +201,7 @@ public class MainActivity extends Activity {
             }
         });
 
-        TextView opacityLabel=text("Интенсивность стекла: "+WidgetStyle.opacity(this)+"%",13,Color.DKGRAY);
+        TextView opacityLabel=text("Интенсивность стекла: "+WidgetStyle.opacity(this)+"%",13,ThemeManager.secondaryText(this));
         root.addView(opacityLabel);
 
         SeekBar opacity=new SeekBar(this);
@@ -207,7 +209,7 @@ public class MainActivity extends Activity {
         opacity.setProgress(WidgetStyle.opacity(this));
         root.addView(opacity);
 
-        TextView radiusLabel=text("Скругление углов: "+WidgetStyle.radius(this)+" dp",13,Color.DKGRAY);
+        TextView radiusLabel=text("Скругление углов: "+WidgetStyle.radius(this)+" dp",13,ThemeManager.secondaryText(this));
         root.addView(radiusLabel);
 
         SeekBar radius=new SeekBar(this);
@@ -215,7 +217,7 @@ public class MainActivity extends Activity {
         radius.setProgress(WidgetStyle.radius(this));
         root.addView(radius);
 
-        TextView paddingLabel=text("Внутренние отступы: "+WidgetStyle.padding(this)+" dp",13,Color.DKGRAY);
+        TextView paddingLabel=text("Внутренние отступы: "+WidgetStyle.padding(this)+" dp",13,ThemeManager.secondaryText(this));
         root.addView(paddingLabel);
 
         SeekBar padding=new SeekBar(this);
@@ -311,11 +313,11 @@ public class MainActivity extends Activity {
             toast("Фотография убрана");
         });
 
-        TextView styleNote=text("Размер виджета при добавлении на главный экран — квадратный. На рабочем столе его можно изменить средствами лаунчера. Жидкое стекло добавляет блики, замороженное — матовый размытый фон.",12,Color.DKGRAY);
+        TextView styleNote=text("Размер виджета при добавлении на главный экран — квадратный. На рабочем столе его можно изменить средствами лаунчера. Жидкое стекло добавляет блики, замороженное — матовый размытый фон.",12,ThemeManager.secondaryText(this));
         root.addView(styleNote);
 
         section("ПОЛЕЗНОЕ");
-        TextView info=text("Виджеты добавляются через удержание пальца на главном экране → Виджеты → VaymetTime. Для надёжных уведомлений разреши уведомления и автозапуск приложения, а также отключи для него ограничения фоновой работы в настройках HyperOS.",13,Color.DKGRAY);
+        TextView info=text("Виджеты добавляются через удержание пальца на главном экране → Виджеты → VaymetTime. Для надёжных уведомлений разреши уведомления и автозапуск приложения, а также отключи для него ограничения фоновой работы в настройках HyperOS.",13,ThemeManager.secondaryText(this));
         root.addView(info);
     }
 
@@ -340,11 +342,11 @@ public class MainActivity extends Activity {
         sample.setPadding(0,dp(12),0,dp(12));
 
         box.addView(sample);
-        box.addView(text("Красный",12,Color.DKGRAY));
+        box.addView(text("Красный",12,ThemeManager.secondaryText(this)));
         box.addView(r);
-        box.addView(text("Зелёный",12,Color.DKGRAY));
+        box.addView(text("Зелёный",12,ThemeManager.secondaryText(this)));
         box.addView(g);
-        box.addView(text("Синий",12,Color.DKGRAY));
+        box.addView(text("Синий",12,ThemeManager.secondaryText(this)));
         box.addView(b);
 
         android.widget.SeekBar.OnSeekBarChangeListener listener=new android.widget.SeekBar.OnSeekBarChangeListener(){
@@ -396,6 +398,8 @@ public class MainActivity extends Activity {
         EditText e=new EditText(this);
         e.setSingleLine(true);
         e.setText(val);
+        e.setTextColor(ThemeManager.inputText(this));
+        e.setHintTextColor(ThemeManager.inputHint(this));
         e.setHint(hint);
         e.setInputType(android.text.InputType.TYPE_CLASS_DATETIME | android.text.InputType.TYPE_DATETIME_VARIATION_TIME);
         root.addView(e);
